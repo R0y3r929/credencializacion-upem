@@ -11,6 +11,7 @@ import FormSolicitud from '../Componentes/FormSolicitud';
 import useSolicitante from '../Componentes/Hooks/useSolicitante';
 import Timelineprocess from '../Componentes/Timelineprocess';
 import CardInfo from '../Componentes/CardInfo';
+import AvisosImportantesInicio from '../Componentes/AvisosImportantesInicio';
 
 
 const Inicio = ({ formNi, closeForm }) => {
@@ -143,22 +144,7 @@ const Inicio = ({ formNi, closeForm }) => {
       {
         avisoOpen && (
           <Modal onClose={() => setAvisoOpen(false)}>
-            <div className="aviso-credencializacion">
-              <h2>Aviso importante</h2>
-              <p style={{ lineHeight: '1.5rem', backgroundColor: '#f9f9f9', padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}>
-                <text style={{ color: 'green', fontWeight: 'bold', fontSize: '1.2rem' }}>¡¡La entrega de credenciales, se reanuda!!</text><br />
-                🔸Consulta el estatus de tu credencial en la sección de "Seguimiento de Credencial" y acude a recogerla en el área de Sistemas, no olvides llevar tu recibo de pago de credencial y pluma para firmar.
-              </p>
-              <p style={{ lineHeight: '1.5rem', backgroundColor: '#f9f9f9', padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}>
-                🔸los dias <b>23, 30 de Noviembre y 07 de Diciembre no habra servicio</b> en el Area de Sistemas.
-              </p>
-              <p style={{ color: 'black', fontStyle: 'italic', fontSize: '0.9rem', backgroundColor: '#f9f9f9', padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}>
-                **Si tienes algun problema con el tramite de tu credencial acude directamente al área de Sistemas para que te puedan ayudar, no olvides llevar tu recibo de pago de credencial.
-              </p>
-              <button className="btn-login" onClick={() => setAvisoOpen(false)}>
-                Entendido
-              </button>
-            </div>
+            <AvisosImportantesInicio setAvisoOpen={setAvisoOpen} />
           </Modal >
         )
       }
